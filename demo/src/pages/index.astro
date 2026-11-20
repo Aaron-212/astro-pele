@@ -3,6 +3,8 @@ import Mermaid from "@aaron212/astro-pele/components/Mermaid.astro";
 import CodeBlock from "@/components/CodeBlock.astro";
 
 import Layout from "@/layouts/Layout.astro";
+import ComponentExample from "@/examples/Component.astro";
+import componentSource from "@/examples/Component.astro?raw";
 import Flow from "@/examples/flow.mmd?raw";
 import Sequence from "@/examples/sequence.mmd?raw";
 import State from "@/examples/state.mmd?raw";
@@ -80,18 +82,13 @@ export default defineConfig({
   integrations: [pele()],
 });`}
       />
-      <p>Or use the Astro component if you're writing in .astro files.</p>
-      <CodeBlock
-        lang="astro"
-        code={`---
-import Mermaid from "@aaron212/astro-pele/components/Mermaid.astro";
----
-
-<Mermaid code=\{\`flowchart LR
-  Hello --> World
-\`\} />
-`}
-      />
+      <div>
+        <p>
+          In <code>.astro</code> files, use <code>is:raw</code> on <code>Mermaid</code> to write literal diagrams.
+        </p>
+        <ComponentExample />
+      </div>
+      <CodeBlock code={componentSource} lang="astro" />
     </div>
   </section>
 </Layout>

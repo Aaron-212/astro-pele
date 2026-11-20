@@ -5,7 +5,7 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
   site: "https://demos.aaron212.com",
   base: "/astro-pele",
-  outDir: "./dist/astro-pele",
+  outDir: "./build/astro-pele",
   output: "static",
   vite: { plugins: [tailwindcss()] },
   integrations: [pele()],
