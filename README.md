@@ -7,29 +7,22 @@ See the [demo site](http://demos.aaron212.com/astro-pele/).
 
 ## Astro component
 
-Install the package with `pnpm add @aaron212/astro-pele`, then import the component in an .astro file:
+Install the package with `pnpm add @aaron212/astro-pele`, then import the component in an `.astro` file.
+Use `is:raw` to write Mermaid source between the component's tags.
 
 ```astro
 ---
 import Mermaid from "@aaron212/astro-pele/components/Mermaid.astro";
 ---
 
-<Mermaid
-  code={`flowchart LR
-  A[Write Mermaid] --> B[Render with Pele]`}
-  fontSize={18}
-/>
+<Mermaid is:raw fontSize={18}>
+flowchart LR
+  A[Write Mermaid] --> B[Render with Pele]
+</Mermaid>
 ```
 
-You can also pass source through the default slot:
-
-```astro
-<Mermaid>{`sequenceDiagram
-  Alice->>Bob: Hello!`}</Mermaid>
-```
-
-The `code` prop takes precedence over the slot, including when empty. Slot text is HTML-decoded before rendering;
-prefer a string expression for Mermaid syntax containing arrows, angle brackets, or braces.
+For dynamic source, pass `code={source}`. The `code` prop takes precedence over the slot, including when empty.
+The component decodes HTML entities in slot text before passing it to Pele.
 
 The component accepts the JSON-serializable Pele mount options in Styling and Config as props and an optional `class`
 for its `.astro-pele` container. Component props override integration options for that diagram.
