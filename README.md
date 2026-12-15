@@ -1,5 +1,8 @@
 # @aaron212/astro-pele
 
+> [!IMPORTANT]
+> This repository has been migrated to [`Aaron-212/astro-integrations`](https://github.com/Aaron-212/astro-integrations/tree/main/packages/astro-pele) and archived. All future development, issues, and releases happen there.
+
 Render Mermaid diagrams with [Pele](https://pele.run/), Obsidian's Mermaid renderer, in Astro and Sätteri.
 Diagrams render in the browser, with diagram types loaded on demand. Browser JavaScript is required.
 
